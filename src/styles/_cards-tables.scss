@@ -52,7 +52,12 @@
   }
 
   @include up($bp-lg) {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  // Tarjeta con montos grandes (valor del inventario): doble ancho
+  > .stat-card--wide {
+    grid-column: span 2;
   }
 
   // En móvil, una tarjeta sola al final ocupa todo el ancho

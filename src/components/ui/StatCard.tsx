@@ -11,9 +11,11 @@ interface StatCardProps {
   hint?: string;
   to?: string;
   loading?: boolean;
+  /** Ocupa dos columnas (para montos grandes en COP) */
+  wide?: boolean;
 }
 
-export function StatCard({ label, value, icon, tone = 'primary', hint, to, loading }: StatCardProps) {
+export function StatCard({ label, value, icon, tone = 'primary', hint, to, loading, wide }: StatCardProps) {
   const content = (
     <>
       <div className="stat-card__top">
@@ -25,11 +27,12 @@ export function StatCard({ label, value, icon, tone = 'primary', hint, to, loadi
     </>
   );
 
+  const className = `stat-card ${wide ? 'stat-card--wide' : ''}`;
   return to ? (
-    <Link to={to} className="stat-card stat-card--link">
+    <Link to={to} className={`${className} stat-card--link`}>
       {content}
     </Link>
   ) : (
-    <div className="stat-card">{content}</div>
+    <div className={className}>{content}</div>
   );
 }

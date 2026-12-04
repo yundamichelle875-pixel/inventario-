@@ -89,6 +89,7 @@ export function DashboardPage() {
               icon={<Wallet size={18} />}
               tone="primary"
               loading={summary.loading}
+              wide
             />
           )}
         </section>
