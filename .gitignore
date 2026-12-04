@@ -1,0 +1,25 @@
+# Dependencias y compilación
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Variables de entorno (contienen credenciales)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Supabase CLI local
+supabase/.temp
+supabase/.branches

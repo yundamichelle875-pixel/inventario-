@@ -1,0 +1,373 @@
+@use 'variables' as *;
+
+// ---------------- Tarjetas ----------------
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 20px;
+  min-width: 0;
+
+  &--flush {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    &--padded {
+      margin: 0;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  &__subtitle {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  // En móvil, una tarjeta sola al final ocupa todo el ancho
+  @include down($bp-md) {
+    > :last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+
+  &--3 {
+    @include up($bp-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+
+  &--link:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+
+    &--primary {
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+    }
+
+    &--success {
+      background: var(--color-success-soft);
+      color: var(--color-success);
+    }
+
+    &--warning {
+      background: var(--color-warning-soft);
+      color: var(--color-warning);
+    }
+
+    &--danger {
+      background: var(--color-danger-soft);
+      color: var(--color-danger);
+    }
+
+    &--neutral {
+      background: #f1f2f6;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include down($bp-sm) {
+      font-size: 22px;
+    }
+  }
+
+  &__hint {
+    font-size: 12px;
+    color: var(--color-text-subtle);
+  }
+}
+
+// ---------------- Tablas ----------------
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+
+  > .input--select {
+    width: auto;
+    min-width: 170px;
+    flex: 0 1 auto;
+
+    @include down($bp-sm) {
+      flex: 1 1 100%;
+    }
+  }
+
+  @include down($bp-sm) {
+    .date-filter {
+      flex: 1 1 45%;
+
+      .input {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.table-wrap {
+  position: relative; // contiene los textos .sr-only absolutos
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-subtle);
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background var(--transition);
+
+    &:hover {
+      background: #fafbfd;
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &.is-stale {
+      opacity: 0.55;
+    }
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th.num .th-sort {
+    margin-left: auto;
+  }
+
+  &__primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  a.table__primary:hover {
+    color: var(--color-primary);
+  }
+
+  &__secondary {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--color-text-subtle);
+  }
+
+  .col-image {
+    width: 56px;
+    padding-right: 0;
+  }
+
+  .col-actions {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .qty {
+    font-weight: 700;
+
+    &--up {
+      color: var(--color-success);
+    }
+
+    &--down {
+      color: var(--color-info);
+    }
+  }
+
+  // Columnas que se ocultan según el ancho disponible
+  @include down($bp-lg) {
+    .hide-lg {
+      display: none;
+    }
+  }
+
+  @include down($bp-md) {
+    .hide-md {
+      display: none;
+    }
+  }
+
+  @include down($bp-sm) {
+    .hide-sm,
+    &--products .col-image {
+      display: none;
+    }
+
+    th,
+    td {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
+  .show-md {
+    @include up($bp-md) {
+      display: none;
+    }
+  }
+}
+
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &__idle {
+    opacity: 0.4;
+  }
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 2px;
+}
+
+// ---------------- Definiciones ----------------
+.definition-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+}

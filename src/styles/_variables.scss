@@ -1,0 +1,24 @@
+// Breakpoints (mobile-first)
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1200px;
+
+$sidebar-width: 256px;
+$topbar-height: 64px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
+}
