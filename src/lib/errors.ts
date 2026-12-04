@@ -47,6 +47,9 @@ export function getErrorMessage(error: unknown): string {
   if (message.includes('row-level security')) return 'No tienes permisos para realizar esta acción.';
   if (message.includes('Invalid login credentials')) return 'Correo o contraseña incorrectos.';
   if (message.includes('Email not confirmed')) return 'Debes confirmar tu correo antes de iniciar sesión.';
+  if (/email logins are disabled|email provider is disabled/i.test(message))
+    return 'El inicio de sesión con correo está desactivado. El administrador debe activarlo en Supabase (Authentication → Sign In / Providers → Email).';
+  if (/signups not allowed/i.test(message)) return 'El registro de nuevos usuarios está desactivado.';
   if (message.includes('Password should be')) return 'La contraseña debe tener al menos 6 caracteres.';
   if (message.includes('should be different from the old password'))
     return 'La nueva contraseña debe ser diferente a la actual.';
